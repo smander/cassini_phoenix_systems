@@ -1,0 +1,1029 @@
+{
+ "dst": 3,
+ "files": {
+  "excerpt-vv-001.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-002.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-003.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-004.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-005.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-006.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-007.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-008.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-009.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-010.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-011.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-012.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-013.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-014.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-015.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-016.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-017.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-018.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-019.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-020.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-021.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-022.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-023.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-024.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-025.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-026.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-027.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-028.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-029.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-030.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-031.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-032.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-033.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-034.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  },
+  "excerpt-vv-035.dat": {
+   "packet_settings": {
+    "limits": {
+     "budget": 1000000,
+     "max_records": 200,
+     "stack_bytes": 8192,
+     "window": 8
+    },
+    "policy": {
+     "a_len_offset": 0,
+     "expect_dtid": 22166080,
+     "expect_ecc": 8,
+     "expect_rxch": 0,
+     "max_dt_us": 2000000,
+     "r_max_km": 7200,
+     "r_min_km": 6950,
+     "v_max_ms": 8000,
+     "v_min_ms": 7000
+    },
+    "protocol": "s1-isp"
+   },
+   "size": 192592
+  }
+ },
+ "max_file": 4194304,
+ "max_transfers": 4,
+ "passes": {
+  "passes/001.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-001.dat"
+   ]
+  },
+  "passes/002.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-002.dat"
+   ]
+  },
+  "passes/003.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-003.dat"
+   ]
+  },
+  "passes/004.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-004.dat"
+   ]
+  },
+  "passes/005.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-005.dat"
+   ]
+  },
+  "passes/006.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-006.dat"
+   ]
+  },
+  "passes/007.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-007.dat"
+   ]
+  },
+  "passes/008.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-008.dat"
+   ]
+  },
+  "passes/009.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-009.dat"
+   ]
+  },
+  "passes/010.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-010.dat"
+   ]
+  },
+  "passes/011.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-011.dat"
+   ]
+  },
+  "passes/012.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-012.dat"
+   ]
+  },
+  "passes/013.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-013.dat"
+   ]
+  },
+  "passes/014.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-014.dat"
+   ]
+  },
+  "passes/015.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-015.dat"
+   ]
+  },
+  "passes/016.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-016.dat"
+   ]
+  },
+  "passes/017.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-017.dat"
+   ]
+  },
+  "passes/018.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-018.dat"
+   ]
+  },
+  "passes/019.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-019.dat"
+   ]
+  },
+  "passes/020.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-020.dat"
+   ]
+  },
+  "passes/021.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-021.dat"
+   ]
+  },
+  "passes/022.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-022.dat"
+   ]
+  },
+  "passes/023.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-023.dat"
+   ]
+  },
+  "passes/024.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-024.dat"
+   ]
+  },
+  "passes/025.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-025.dat"
+   ]
+  },
+  "passes/026.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-026.dat"
+   ]
+  },
+  "passes/027.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-027.dat"
+   ]
+  },
+  "passes/028.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-028.dat"
+   ]
+  },
+  "passes/029.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-029.dat"
+   ]
+  },
+  "passes/030.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-030.dat"
+   ]
+  },
+  "passes/031.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-031.dat"
+   ]
+  },
+  "passes/032.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-032.dat"
+   ]
+  },
+  "passes/033.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-033.dat"
+   ]
+  },
+  "passes/034.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-034.dat"
+   ]
+  },
+  "passes/035.cfdp": {
+   "annot": null,
+   "files": [
+    "excerpt-vv-035.dat"
+   ]
+  }
+ },
+ "policy": {
+  "allow_absolute_destination": 1,
+  "class1_only": 1
+ },
+ "src": 1
+}

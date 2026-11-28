@@ -1,0 +1,155 @@
+{
+ "capture": "ion-12-packets.cfdp",
+ "captures": [
+  {
+   "file": "passes/001.cfdp",
+   "key": "as_recorded"
+  },
+  {
+   "file": "passes/002.cfdp",
+   "key": "good_out_of_order"
+  },
+  {
+   "file": "passes/003.cfdp",
+   "key": "good_duplicates"
+  },
+  {
+   "file": "passes/004.cfdp",
+   "key": "forged_first"
+  },
+  {
+   "file": "passes/005.cfdp",
+   "key": "rewrite_after"
+  },
+  {
+   "file": "passes/006.cfdp",
+   "key": "overlap_shifted"
+  },
+  {
+   "file": "passes/007.cfdp",
+   "key": "meta_null_first"
+  },
+  {
+   "file": "passes/008.cfdp",
+   "key": "meta_null_and_forged"
+  },
+  {
+   "file": "passes/009.cfdp",
+   "key": "meta_renamed"
+  },
+  {
+   "file": "passes/010.cfdp",
+   "key": "beyond_size"
+  },
+  {
+   "file": "passes/011.cfdp",
+   "key": "eof_size_wrong"
+  },
+  {
+   "file": "passes/012.cfdp",
+   "key": "eof_checksum_wrong"
+  },
+  {
+   "file": "passes/013.cfdp",
+   "key": "missing_segment"
+  },
+  {
+   "file": "passes/014.cfdp",
+   "key": "sum_preserving_swap"
+  },
+  {
+   "file": "passes/015.cfdp",
+   "key": "truncated_pdu"
+  },
+  {
+   "file": "passes/016.cfdp",
+   "key": "bad_crc"
+  },
+  {
+   "file": "passes/017.cfdp",
+   "key": "late_segment"
+  },
+  {
+   "file": "passes/018.cfdp",
+   "key": "wrong_destination"
+  },
+  {
+   "file": "passes/019.cfdp",
+   "key": "trailing"
+  },
+  {
+   "file": "passes/020.cfdp",
+   "key": "cancel_then_continue"
+  },
+  {
+   "file": "passes/021.cfdp",
+   "key": "checksum_unverifiable"
+  },
+  {
+   "file": "passes/022.cfdp",
+   "key": "name_escapes"
+  },
+  {
+   "file": "passes/023.cfdp",
+   "key": "name_control"
+  },
+  {
+   "file": "passes/024.cfdp",
+   "key": "name_length_overrun"
+  },
+  {
+   "file": "passes/025.cfdp",
+   "key": "filestore_delete"
+  },
+  {
+   "file": "passes/026.cfdp",
+   "key": "faults_ignored_and_forged"
+  },
+  {
+   "file": "passes/027.cfdp",
+   "key": "proxy_put"
+  },
+  {
+   "file": "passes/028.cfdp",
+   "key": "option_overrun"
+  },
+  {
+   "file": "passes/029.cfdp",
+   "key": "eof_five_options"
+  },
+  {
+   "file": "passes/030.cfdp",
+   "key": "mode_changed"
+  },
+  {
+   "file": "passes/031.cfdp",
+   "key": "offset_near_4g"
+  },
+  {
+   "file": "passes/032.cfdp",
+   "key": "data_before_metadata"
+  },
+  {
+   "file": "passes/033.cfdp",
+   "key": "nak_backwards"
+  },
+  {
+   "file": "passes/034.cfdp",
+   "key": "late_ack_on_class1_link"
+  },
+  {
+   "file": "passes/035.cfdp",
+   "key": "late_eof_replayed"
+  }
+ ],
+ "cargo": "excerpt-vv.dat",
+ "copernicus": "Contains modified Copernicus Sentinel data 2026.",
+ "dst": 3,
+ "format": 1,
+ "kind": "recorded",
+ "name": "excerpt-vv.dat",
+ "octets": 192592,
+ "packets": 12,
+ "records": 191,
+ "src": 1
+}

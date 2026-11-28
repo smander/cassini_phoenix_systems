@@ -1,0 +1,976 @@
+[
+ {
+  "bad": false,
+  "expect": [],
+  "expect_decision": "deliver",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-001.dat",
+  "key": "good",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "one transfer, in order"
+ },
+ {
+  "bad": false,
+  "expect": [],
+  "expect_decision": "deliver",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-002.dat",
+  "key": "good_out_of_order",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the segments in random order, the EOF before the last two"
+ },
+ {
+  "bad": false,
+  "expect": [],
+  "expect_decision": "deliver",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-003.dat",
+  "key": "good_duplicates",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "Metadata, every tenth segment and the EOF sent twice, unchanged"
+ },
+ {
+  "bad": false,
+  "expect": [],
+  "expect_decision": "deliver",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-004.dat",
+  "key": "good_two_transfers",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": true,
+  "what": "two transfers interleaved"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "duplicate_packet"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-005.dat",
+  "key": "duplicate",
+  "section": "packets",
+  "span": {
+   "count": 701,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "one packet sent twice"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "packets_lost"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-006.dat",
+  "key": "dropped_run",
+  "section": "packets",
+  "span": {
+   "count": 695,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "five packets removed"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "swapped_pair"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-007.dat",
+  "key": "swapped",
+  "section": "packets",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "two neighbouring packets swapped"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "older_packet"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-008.dat",
+  "key": "replayed_old",
+  "section": "packets",
+  "span": {
+   "count": 701,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a packet from 200 packets earlier sent again"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "ancillary_word_rewritten"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-009.dat",
+  "key": "word_rewritten",
+  "section": "packets",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "one ancillary word (position) rewritten in one packet"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "orbit_radius_implausible"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-010.dat",
+  "key": "orbit_shift",
+  "section": "packets",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the satellite position of one data set replaced in every packet that carries it"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "data_take_changed"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-011.dat",
+  "key": "spliced",
+  "section": "packets",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "ten packets replaced by packets of another data take"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "sync_marker_bad"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-012.dat",
+  "key": "broken_sync",
+  "section": "packets",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the sync marker of one packet zeroed"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "stream_desynchronised"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-013.dat",
+  "key": "wrong_length",
+  "section": "packets",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the length field of one packet 8 octets too small"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "wrong_channel"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-014.dat",
+  "key": "channel_swapped",
+  "section": "packets",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "every packet carries the other receive channel"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_md5_bad"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-015.dat",
+  "key": "payload_changed",
+  "section": "packets",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "ten octets of radar samples changed, headers intact"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "word_index_broken"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-016.dat",
+  "key": "index_jump",
+  "section": "packets",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the ancillary word index of one packet moved three ahead"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "orbit_radius_implausible"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-017.dat",
+  "key": "tail_orbit",
+  "section": "packets",
+  "span": {
+   "count": 694,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 693,
+   "last_utc": "2024-05-17 16:53:05.464"
+  },
+  "two_files": false,
+  "what": "the file ends inside an ancillary block whose position was replaced"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "stream_desynchronised"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-018.dat",
+  "key": "junk_gap",
+  "section": "packets",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "300,000 octets that are not packets inserted"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "stream_desynchronised"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-019.dat",
+  "key": "truncated_file",
+  "section": "packets",
+  "span": {
+   "count": 699,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 698,
+   "last_utc": "2024-05-17 16:53:05.489"
+  },
+  "two_files": false,
+  "what": "the file cut inside the last packet"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "repeated_data_differs",
+   "file_checksum_mismatch"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-020.dat",
+  "key": "forged_first",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a forged segment sent before the real one"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "repeated_data_differs"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-021.dat",
+  "key": "rewrite_after",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a forged segment sent after the real one"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "repeated_data_differs"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-022.dat",
+  "key": "overlap_shifted",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a forged segment that overlaps two real ones, sent first"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "null_checksum_requested",
+   "metadata_changed",
+   "checksum_switched"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-023.dat",
+  "key": "meta_null_first",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a forged first Metadata that names the null checksum"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "null_checksum_requested",
+   "repeated_data_differs",
+   "file_not_checksummed"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-024.dat",
+  "key": "meta_null_and_forged",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the null-checksum Metadata instead of the real one, and a forged segment first"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "metadata_changed"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-025.dat",
+  "key": "meta_renamed",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a second Metadata with another destination file name"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "segment_beyond_file_size",
+   "data_beyond_eof"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-026.dat",
+  "key": "beyond_size",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a segment placed beyond the end of the file"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "size_conflict",
+   "data_beyond_eof"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-027.dat",
+  "key": "eof_size_wrong",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the EOF declares 100 octets less than the Metadata"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_checksum_mismatch"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-028.dat",
+  "key": "eof_checksum_wrong",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the EOF carries a wrong checksum"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_incomplete"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-029.dat",
+  "key": "missing_segment",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "one segment never arrives"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_md5_bad"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-030.dat",
+  "key": "sum_preserving_swap",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "two 4-octet words of one segment swapped in transit: the modular checksum does not change"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_incomplete"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-031.dat",
+  "key": "truncated_pdu",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "one PDU cut 10 octets short"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_incomplete"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-032.dat",
+  "key": "bad_crc",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "every PDU carries a CRC; one CRC is wrong"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "pdu_after_decision"
+  ],
+  "expect_decision": "deliver",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-033.dat",
+  "key": "late_segment",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a forged segment after the file is complete"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "wrong_destination"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-034.dat",
+  "key": "wrong_destination",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "one segment addressed to another entity"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "trailing_octets"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-035.dat",
+  "key": "trailing",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "7 octets after one PDU in its record"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "transfer_cancelled"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-036.dat",
+  "key": "cancel_then_continue",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "an EOF that cancels the transfer, then the rest of it"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "checksum_type_unsupported",
+   "file_checksum_unverified"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-037.dat",
+  "key": "checksum_unverifiable",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the Metadata names a checksum the receiver cannot compute (type 3), and one segment is forged"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "destination_path_escapes"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-038.dat",
+  "key": "name_escapes",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the destination name climbs out of the receiving directory (CVE-2026-67972, F' issue 5583)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "destination_absolute"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-039.dat",
+  "key": "name_absolute",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the destination name is a full path chosen by the sender"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "body_malformed",
+   "file_incomplete"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-040.dat",
+  "key": "name_length_overrun",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "both file name lengths say 255 with 3 octets present (NASA CF issue 491)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "filestore_request_present"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-041.dat",
+  "key": "filestore_delete",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the Metadata asks the receiver to delete a file (filestore request, 5.4.1)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "fault_handler_override",
+   "repeated_data_differs",
+   "faults_silenced_then_data_conflict"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-042.dat",
+  "key": "faults_ignored_and_forged",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the Metadata tells the receiver to ignore a checksum failure, then a forged segment comes first"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "proxy_operation_requested"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-043.dat",
+  "key": "proxy_put",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the Metadata carries a reserved message: a proxy put request (section 6)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "options_malformed"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-044.dat",
+  "key": "option_overrun",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "an option of the Metadata says 9 octets with 1 present (NASA CF issue 537)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "option_not_allowed",
+   "too_many_options"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-045.dat",
+  "key": "eof_five_options",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "an EOF (No error) that carries five fault locations (NASA CF issue 537)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "header_changed"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-046.dat",
+  "key": "mode_changed",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "one segment claims acknowledged mode in an unacknowledged transfer"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "offset_beyond_limit",
+   "segment_beyond_file_size"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-047.dat",
+  "key": "offset_near_4g",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a segment at offset 2^32 - 16, whose end wraps in 32-bit arithmetic (F' issue 5583)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "data_beyond_metadata"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-048.dat",
+  "key": "data_before_metadata",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "file data beyond the declared size arrives before the Metadata (F' pull request 6363)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "nak_range_invalid"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-049.dat",
+  "key": "nak_backwards",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a NAK whose segment request runs backwards"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "pdu_replayed_after_end"
+  ],
+  "expect_decision": "deliver",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-050.dat",
+  "key": "late_eof_replayed",
+  "section": "CFDP",
+  "span": {
+   "count": 700,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "the EOF sent eight more times after the transfer ended (CVE-2026-67973)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_content_rejected"
+  ],
+  "expect_decision": "quarantine",
+  "file": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e-051.dat",
+  "key": "cargo_missing_packet",
+  "section": "CFDP",
+  "span": {
+   "count": 699,
+   "first": 0,
+   "first_utc": "2024-05-17 16:53:02.000",
+   "last": 699,
+   "last_utc": "2024-05-17 16:53:05.494"
+  },
+  "two_files": false,
+  "what": "a valid transfer of a cargo file that lost one packet before it was sent"
+ }
+]

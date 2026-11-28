@@ -1,0 +1,10 @@
+# Datasets are made on demand and stay local (see datasets/README.md).
+# Only sample/ and the README are committed.
+datasets/*
+!datasets/README.md
+!datasets/sample/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/

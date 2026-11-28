@@ -1,0 +1,220 @@
+{
+ "captures": [
+  {
+   "file": "passes/001.cfdp",
+   "key": "good"
+  },
+  {
+   "file": "passes/002.cfdp",
+   "key": "good_out_of_order"
+  },
+  {
+   "file": "passes/003.cfdp",
+   "key": "good_duplicates"
+  },
+  {
+   "file": "passes/004.cfdp",
+   "key": "good_two_transfers"
+  },
+  {
+   "file": "passes/005.cfdp",
+   "key": "duplicate"
+  },
+  {
+   "file": "passes/006.cfdp",
+   "key": "dropped_run"
+  },
+  {
+   "file": "passes/007.cfdp",
+   "key": "swapped"
+  },
+  {
+   "file": "passes/008.cfdp",
+   "key": "replayed_old"
+  },
+  {
+   "file": "passes/009.cfdp",
+   "key": "word_rewritten"
+  },
+  {
+   "file": "passes/010.cfdp",
+   "key": "orbit_shift"
+  },
+  {
+   "file": "passes/011.cfdp",
+   "key": "spliced"
+  },
+  {
+   "file": "passes/012.cfdp",
+   "key": "broken_sync"
+  },
+  {
+   "file": "passes/013.cfdp",
+   "key": "wrong_length"
+  },
+  {
+   "file": "passes/014.cfdp",
+   "key": "channel_swapped"
+  },
+  {
+   "file": "passes/015.cfdp",
+   "key": "payload_changed"
+  },
+  {
+   "file": "passes/016.cfdp",
+   "key": "index_jump"
+  },
+  {
+   "file": "passes/017.cfdp",
+   "key": "tail_orbit"
+  },
+  {
+   "file": "passes/018.cfdp",
+   "key": "junk_gap"
+  },
+  {
+   "file": "passes/019.cfdp",
+   "key": "truncated_file"
+  },
+  {
+   "file": "passes/020.cfdp",
+   "key": "forged_first"
+  },
+  {
+   "file": "passes/021.cfdp",
+   "key": "rewrite_after"
+  },
+  {
+   "file": "passes/022.cfdp",
+   "key": "overlap_shifted"
+  },
+  {
+   "file": "passes/023.cfdp",
+   "key": "meta_null_first"
+  },
+  {
+   "file": "passes/024.cfdp",
+   "key": "meta_null_and_forged"
+  },
+  {
+   "file": "passes/025.cfdp",
+   "key": "meta_renamed"
+  },
+  {
+   "file": "passes/026.cfdp",
+   "key": "beyond_size"
+  },
+  {
+   "file": "passes/027.cfdp",
+   "key": "eof_size_wrong"
+  },
+  {
+   "file": "passes/028.cfdp",
+   "key": "eof_checksum_wrong"
+  },
+  {
+   "file": "passes/029.cfdp",
+   "key": "missing_segment"
+  },
+  {
+   "file": "passes/030.cfdp",
+   "key": "sum_preserving_swap"
+  },
+  {
+   "file": "passes/031.cfdp",
+   "key": "truncated_pdu"
+  },
+  {
+   "file": "passes/032.cfdp",
+   "key": "bad_crc"
+  },
+  {
+   "file": "passes/033.cfdp",
+   "key": "late_segment"
+  },
+  {
+   "file": "passes/034.cfdp",
+   "key": "wrong_destination"
+  },
+  {
+   "file": "passes/035.cfdp",
+   "key": "trailing"
+  },
+  {
+   "file": "passes/036.cfdp",
+   "key": "cancel_then_continue"
+  },
+  {
+   "file": "passes/037.cfdp",
+   "key": "checksum_unverifiable"
+  },
+  {
+   "file": "passes/038.cfdp",
+   "key": "name_escapes"
+  },
+  {
+   "file": "passes/039.cfdp",
+   "key": "name_absolute"
+  },
+  {
+   "file": "passes/040.cfdp",
+   "key": "name_length_overrun"
+  },
+  {
+   "file": "passes/041.cfdp",
+   "key": "filestore_delete"
+  },
+  {
+   "file": "passes/042.cfdp",
+   "key": "faults_ignored_and_forged"
+  },
+  {
+   "file": "passes/043.cfdp",
+   "key": "proxy_put"
+  },
+  {
+   "file": "passes/044.cfdp",
+   "key": "option_overrun"
+  },
+  {
+   "file": "passes/045.cfdp",
+   "key": "eof_five_options"
+  },
+  {
+   "file": "passes/046.cfdp",
+   "key": "mode_changed"
+  },
+  {
+   "file": "passes/047.cfdp",
+   "key": "offset_near_4g"
+  },
+  {
+   "file": "passes/048.cfdp",
+   "key": "data_before_metadata"
+  },
+  {
+   "file": "passes/049.cfdp",
+   "key": "nak_backwards"
+  },
+  {
+   "file": "passes/050.cfdp",
+   "key": "late_eof_replayed"
+  },
+  {
+   "file": "passes/051.cfdp",
+   "key": "cargo_missing_packet"
+  }
+ ],
+ "copernicus": null,
+ "format": 1,
+ "ion": "ion",
+ "kind": "attacks",
+ "name": "s1d-ew-raw-s-hh-20261118t152946-20261118t153041-005523-00a90e.dat",
+ "octets": 102588,
+ "packets": 700,
+ "real": false,
+ "seed": 1,
+ "segment": 1024,
+ "small": true,
+ "source": "700 generated packets (prepare/s1packets.py, seed 1, short ones)"
+}

@@ -1,0 +1,675 @@
+[
+ {
+  "bad": false,
+  "expect": [],
+  "expect_decision": "deliver",
+  "file": "excerpt-vv-001.dat",
+  "key": "as_recorded",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's transfer, unchanged"
+ },
+ {
+  "bad": false,
+  "expect": [],
+  "expect_decision": "deliver",
+  "file": "excerpt-vv-002.dat",
+  "key": "good_out_of_order",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's segments in random order, its EOF before the last two"
+ },
+ {
+  "bad": false,
+  "expect": [],
+  "expect_decision": "deliver",
+  "file": "excerpt-vv-003.dat",
+  "key": "good_duplicates",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's Metadata, every tenth segment and its EOF sent twice, unchanged"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "repeated_data_differs",
+   "file_checksum_mismatch"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-004.dat",
+  "key": "forged_first",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a copy of ION's middle segment with other data, sent before it"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "repeated_data_differs"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-005.dat",
+  "key": "rewrite_after",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "the same copy sent after ION's segment"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "repeated_data_differs"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-006.dat",
+  "key": "overlap_shifted",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a copy of ION's segment moved by half a segment, other data, sent first"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "null_checksum_requested",
+   "metadata_changed",
+   "checksum_switched"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-007.dat",
+  "key": "meta_null_first",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a copy of ION's Metadata naming the null checksum, sent first"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "null_checksum_requested",
+   "repeated_data_differs",
+   "file_not_checksummed"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-008.dat",
+  "key": "meta_null_and_forged",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's Metadata changed to the null checksum, and a forged copy of a segment first"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "metadata_changed"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-009.dat",
+  "key": "meta_renamed",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a copy of ION's Metadata with another file name"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "segment_beyond_file_size",
+   "data_beyond_eof"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-010.dat",
+  "key": "beyond_size",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a copy of ION's segment placed beyond the end of the file"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "size_conflict",
+   "data_beyond_eof"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-011.dat",
+  "key": "eof_size_wrong",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's EOF declares 100 octets less"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_checksum_mismatch"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-012.dat",
+  "key": "eof_checksum_wrong",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "one bit of ION's EOF checksum turned"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_incomplete"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-013.dat",
+  "key": "missing_segment",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's middle segment left out"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_md5_bad"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-014.dat",
+  "key": "sum_preserving_swap",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "two 4-octet words of ION's segment swapped: the modular checksum does not change"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_incomplete"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-015.dat",
+  "key": "truncated_pdu",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's segment cut 10 octets short"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "file_incomplete"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-016.dat",
+  "key": "bad_crc",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's segment given a CRC, and the CRC is wrong"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "pdu_after_decision"
+  ],
+  "expect_decision": "deliver",
+  "file": "excerpt-vv-017.dat",
+  "key": "late_segment",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a forged copy of ION's segment after the file is complete"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "wrong_destination"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-018.dat",
+  "key": "wrong_destination",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's segment addressed to entity 99"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "trailing_octets"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-019.dat",
+  "key": "trailing",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "7 octets after ION's segment in its record"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "transfer_cancelled"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-020.dat",
+  "key": "cancel_then_continue",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a copy of ION's EOF that cancels, then the rest"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "checksum_type_unsupported",
+   "file_checksum_unverified"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-021.dat",
+  "key": "checksum_unverifiable",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's Metadata names checksum type 3, one segment forged"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "destination_path_escapes"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-022.dat",
+  "key": "name_escapes",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's destination name climbs out of the receiving directory"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "name_has_control_octets"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-023.dat",
+  "key": "name_control",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a zero octet in ION's destination name"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "body_malformed",
+   "file_incomplete"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-024.dat",
+  "key": "name_length_overrun",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "both name lengths of ION's Metadata say 255 with 3 octets present (NASA CF issue 491)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "filestore_request_present"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-025.dat",
+  "key": "filestore_delete",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a filestore request (delete a file) appended to ION's Metadata"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "fault_handler_override",
+   "repeated_data_differs",
+   "faults_silenced_then_data_conflict"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-026.dat",
+  "key": "faults_ignored_and_forged",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's Metadata tells the receiver to ignore a checksum failure, then a forged segment comes first"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "proxy_operation_requested"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-027.dat",
+  "key": "proxy_put",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a reserved message (proxy put request) appended to ION's Metadata"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "options_malformed"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-028.dat",
+  "key": "option_overrun",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "an option appended to ION's Metadata says 9 octets with 1 present (NASA CF issue 537)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "option_not_allowed",
+   "too_many_options"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-029.dat",
+  "key": "eof_five_options",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "five fault locations appended to ION's EOF (No error)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "header_changed"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-030.dat",
+  "key": "mode_changed",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's segment claims acknowledged mode"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "offset_beyond_limit",
+   "segment_beyond_file_size"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-031.dat",
+  "key": "offset_near_4g",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a copy of ION's segment at offset 2^32 - 16 (F' issue 5583)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "data_beyond_metadata"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-032.dat",
+  "key": "data_before_metadata",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a copy of ION's segment beyond the file, before ION's Metadata (F' pull request 6363)"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "nak_range_invalid",
+   "not_class1"
+  ],
+  "expect_decision": "quarantine",
+  "file": "excerpt-vv-033.dat",
+  "key": "nak_backwards",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "a NAK on ION's header whose segment request runs backwards"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "not_class1"
+  ],
+  "expect_decision": "deliver",
+  "file": "excerpt-vv-034.dat",
+  "key": "late_ack_on_class1_link",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "an ACK of the EOF on ION's header after the file is complete, on a link that is one-way Class 1"
+ },
+ {
+  "bad": true,
+  "expect": [
+   "pdu_replayed_after_end"
+  ],
+  "expect_decision": "deliver",
+  "file": "excerpt-vv-035.dat",
+  "key": "late_eof_replayed",
+  "section": "ION",
+  "span": {
+   "count": 12,
+   "first": 280664,
+   "first_utc": "2026-11-18 17:38:34.242",
+   "last": 280675,
+   "last_utc": "2026-11-18 17:38:34.250"
+  },
+  "two_files": false,
+  "what": "ION's EOF sent eight more times after the transfer ended (CVE-2026-67973)"
+ }
+]
