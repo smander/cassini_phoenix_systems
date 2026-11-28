@@ -1,6 +1,6 @@
 # Cassini Phoenix Systems
 
-A project for the CASSINI Hackathons challenge **Space for Peace & Resilience**.
+A project for the CASSINI Hackathons **Space for Peace & Resilience**, Challenge 1: **Cybersecurity for space-based strategic enablers**.
 
 Project page: <https://taikai.network/cassinihackathons/hackathons/space-for-peace-resilience/projects/cmuyebkis02go12x1zr70l0es/idea>
 
