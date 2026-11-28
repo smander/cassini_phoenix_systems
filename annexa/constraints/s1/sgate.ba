@@ -1,0 +1,25 @@
+# The checking process for a Sentinel-1 packet stream: Behavior Algebra process equations
+# over the stream gate's actions (constraints/sgate.sem), run by the same interpreter as
+# gate.ba (src/ba/interp.c) and checked at load in the same way: every cycle passes an
+# event, every choice has an enabled branch, and the file is delivered only after its
+# tier-2 checks on that path. The load checks do not prove that T0 and T1 run or that a
+# flag taints: that is what this file says, and the package's hash protects it.
+
+B(Gate) = B(Packet) + B(End),
+
+# T0: every packet. Bytes that do not decode as a packet are malformed; the reader then
+# looks for the next sync marker.
+# T1: the packet joins the stream; the window of the last packets is checked with it.
+# T2 (first kind): when the packet closes an ancillary block, the reassembled block.
+B(Packet) = recv . ( malformed . record . B(Gate)
+                   + features . checkP0 . checkS0 . ( clean0 + flag0 )
+                     . store . checkP1 . checkS1 . ( clean1 + flag1 ) . record
+                     . ( blockDone . checkP2 . checkS2 . ( clean2 + flag2 ) . record . B(Gate)
+                       + blockOpen . B(Gate) ) ),
+
+# The end of the file closes the ancillary block still open, which is checked like any other.
+B(End) = endOfStream . ( blockDone . checkP2 . checkS2 . ( clean2 + flag2 ) . record . B(File)
+                       + blockOpen . B(File) ),
+
+# T2 (second kind): the complete file, then the decision for the whole stream
+B(File) = fileUnit . checkP2 . checkS2 . ( clean2 + flag2 ) . record . ( quarantine . B(Gate) + deliver . B(Gate) ),

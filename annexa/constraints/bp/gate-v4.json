@@ -1,0 +1,60 @@
+{
+ "version": 4,
+ "format": "annexa-gate",
+ "engine": "annexa-node/1",
+ "issued_by": "Copernicus product delivery: T2 product rules and the product catalogue; T0/T1 as gate-v3",
+ "valid_from": 1700000000,
+ "valid_until": 1900000000,
+ "signature": null,
+ "semantics": "bp.sem",
+ "semantics_sha256": "4f85596d76b460c865c3925b0f47bf6c1e749f3f9412803e797ac0579e4ae985",
+ "tiers": {
+  "t0": {
+   "rules": "t0-v3.pat",
+   "specs": "t0-spec-v3.pat",
+   "mode": "measure",
+   "spec_mode": "measure",
+   "sha256": {
+    "rules": "cf81a72fbd0b4ffb5eb5a92ec436d1fcf5ceb127a4e0e06514f010762044d322",
+    "specs": "09c90e74cffef9b99fc2ce30657033ba9f648baa03e67a90d30e0384dc126728"
+   }
+  },
+  "t1": {
+   "rules": "t1-v3.pat",
+   "specs": "t1-spec-v3.pat",
+   "mode": "measure",
+   "spec_mode": "measure",
+   "sha256": {
+    "rules": "953445b5c27aafc51f15b1c7301c01ab7275b3080284ac678ab63a0013e4cf58",
+    "specs": "4d2a7e20ac8f45372a86477dd01e6967876e80942b30e75c340252437502246b"
+   }
+  },
+  "t2": {
+   "rules": "t2-v4.pat",
+   "specs": "t2-spec-v4.pat",
+   "mode": "measure",
+   "spec_mode": "measure",
+   "sha256": {
+    "rules": "e9032ac405871f05eb6e92f0f7987afce6521aeb45187075a67011695692863e",
+    "specs": "109910fb3617a5af8b2640d4c3e953dc65e03e49541e5086d8710df661eb55be"
+   }
+  }
+ },
+ "gate": {
+  "semantics": "gate.sem",
+  "process": "gate.ba",
+  "audit": "gate-audit.pat",
+  "sha256": {
+   "semantics": "1e0a8585ddd076e54584ee0727c134a90120c3ca2c0d1987651580984e4babaa",
+   "process": "00bd2eaf7c28c0eb9d0abc896d429def88c29d0530ce03091352e9451fcfc429",
+   "audit": "3b02bef3b8965e386bf1131986fb6323c24a588a749ab6d5840a838dc8160233"
+  }
+ },
+ "catalogue": {
+  "file": "copernicus-catalogue-v1.json",
+  "sha256": {
+   "file": "0ca1347d32a1749949dbd9c3e4a4970e33ef4773f2ebbfbf5c67b8985ca5949a"
+  }
+ },
+ "issued_rules": []
+}

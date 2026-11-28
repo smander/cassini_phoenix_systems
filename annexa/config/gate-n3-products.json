@@ -1,0 +1,50 @@
+{
+ "node": 3,
+ "role_note": "ground dish (gateway): T0 + T1 on what arrives, T2 on every delivered unit before the application (product profile: Copernicus products of up to 4 MiB, checked against the catalogue)",
+ "peers": {
+  "n1": 1,
+  "n2": 2,
+  "n3": 3
+ },
+ "routes": {
+  "2": [
+   1,
+   2
+  ]
+ },
+ "contact_plan": "{run}/contacts.json",
+ "constraints": "/work/runs/uplink/gate.json",
+ "ingress": {
+  "udp_in": 4556,
+  "dir_in": "{run}/n3/delivered"
+ },
+ "egress": {
+  "udp_out": "127.0.0.1:4557",
+  "dir_out": "{run}/n3/app_inbox",
+  "quarantine": "{run}/n3/gate/quarantine",
+  "rate_bytes_per_s": 4000000,
+  "queue_bytes": 33554432
+ },
+ "product": "auto",
+ "limits": {
+  "max_sets": 16,
+  "max_frags": 128,
+  "max_unit": 4194304,
+  "max_events": 320,
+  "max_rules": 64,
+  "stack_bytes": 8192,
+  "budget": 1000000,
+  "checkpoint_delay": 2.0
+ },
+ "policy": {
+  "skew_ms": 5000,
+  "max_lifetime_ms": 86400000,
+  "max_total": 67108864,
+  "max_open": 32,
+  "max_hold_ms": 120000,
+  "min_frag": 64,
+  "require_crc": 1,
+  "require_bib": 0,
+  "on_timeout": "quarantine"
+ }
+}

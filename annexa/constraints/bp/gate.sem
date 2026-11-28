@@ -1,0 +1,86 @@
+# The gate's own actions: the primitives of the checking process (constraints/gate.ba).
+#
+#   [event] action : precondition -> effects
+#
+# An event action blocks until something happens (a datagram, a contact end, a hold
+# timeout, a delivered unit). Effects VAR := expr and VAR += expr are done by the BA
+# interpreter; name() and VAR := name() are done by the action's C primitive
+# (src/gate/primitives.c), which may write only the variables named on its line.
+# In a choice P + Q the first branch whose first action is enabled is taken.
+# Each performed action is logged to gate/decisions.ba with the set and unit numbers.
+
+fields SET, UNIT, TAINTED
+
+state MODE0 = 0
+state MODE1 = 0
+state MODE2 = 0
+state SPECMODE0 = 0
+state SPECMODE1 = 0
+state SPECMODE2 = 0
+state ONTIMEOUT = 1
+state DECODED = 0
+state FRAG = 0
+state COMPLETE = 0
+state MORE = 0
+state TAINT = 0
+state FLAGGED = 0
+state P0 = 0
+state S0 = 0
+state P1 = 0
+state S1 = 0
+state P2 = 0
+state S2 = 0
+state ERR = 0
+state SETS_LEFT = 0
+state TIMEDOUT = 0
+
+# Order of effects: the interpreter does the pure effects first, then the primitive.
+# Choices are written with complementary preconditions (== / !=, > / <=), so the
+# load-time check can prove every choice has an enabled branch.
+
+# --- events ---
+event recv        : 1 -> FLAGGED := 0, TIMEDOUT := 0, ERR := 0, DECODED := decode(), FRAG := is_fragment(), TAINT := select_part_set()
+event contactEnd  : 1 -> TIMEDOUT := 0, ERR := 0, SETS_LEFT := sets_held(), MORE := contacts_more()
+event holdExpired : 1 -> TIMEDOUT := 1, FRAG := 1, FLAGGED := 0, ERR := 0, TAINT := select_expired_set()
+event delivered   : 1 -> FRAG := 0, FLAGGED := 0, TIMEDOUT := 0, ERR := 0, TAINT := select_unit()
+
+# --- iterating the held sets at a contact end ---
+nextSet    : SETS_LEFT > 0 -> SETS_LEFT += -1, FRAG := 1, FLAGGED := 0, ERR := 0, TAINT := select_next_set(), COMPLETE := set_complete()
+noMoreSets : SETS_LEFT <= 0 -> collect()
+
+# --- building the observed behaviour ---
+malformed  : DECODED == 0 -> TAINT := MODE0, FLAGGED := 1, ERR := mark_set()
+features   : DECODED != 0 -> fill_part()
+store      : 1 -> ERR := store_add(), COMPLETE := shadow_put()
+complete   : COMPLETE != 0 ->
+incomplete : COMPLETE == 0 ->
+
+# --- checking: every rule of the tier on the tier's behaviour (ERR is only raised here,
+#     never cleared: an earlier error of this event, e.g. no store slot, must stand) ---
+checkP0 : 1 -> P0 := match_part(), ERR := check_error()
+checkS0 : 1 -> S0 := conform_part(), ERR := check_error()
+checkP1 : 1 -> P1 := match_set(), ERR := check_error()
+checkS1 : 1 -> S1 := conform_set(), ERR := check_error()
+checkP2 : 1 -> P2 := match_unit(), ERR := check_error()
+checkS2 : 1 -> S2 := conform_unit(), ERR := check_error()
+
+# --- verdicts: TAINT counts flags by tiers in enforce mode; FLAGGED any flag ---
+clean0 : P0 == 0 && (S0 == 0 || SPECMODE0 == 0) && ERR == 0 ->
+flag0  : P0 != 0 || (S0 != 0 && SPECMODE0 != 0) || ERR != 0 -> TAINT += MODE0, FLAGGED := 1, ERR := mark_set()
+clean1 : P1 == 0 && (S1 == 0 || SPECMODE1 == 0) && ERR == 0 ->
+flag1  : P1 != 0 || (S1 != 0 && SPECMODE1 != 0) || ERR != 0 -> TAINT += MODE1, FLAGGED := 1, ERR := mark_set()
+clean2 : P2 == 0 && (S2 == 0 || SPECMODE2 == 0) && ERR == 0 ->
+flag2  : P2 != 0 || (S2 != 0 && SPECMODE2 != 0) || ERR != 0 -> TAINT += MODE2, FLAGGED := 1, ERR := mark_set()
+
+# --- actions on the result: while any tier enforces, a part is held until its set is
+#     decided (a clean part must not leave before a later part could taint the set) ---
+forward           : TAINT <= 0 -> forward_part()
+pass              : TAINT <= 0 && MODE0 + MODE1 + MODE2 == 0 -> forward_part()
+hold              : TAINT <= 0 && MODE0 + MODE1 + MODE2 != 0 -> hold_part()
+release           : TAINT <= 0 -> forward_held()
+quarantine        : TAINT > 0 -> quarantine_set()
+keep              : TAINT <= 0 ->
+timeoutRelease    : TAINT <= 0 && ONTIMEOUT == 0 -> forward_held()
+timeoutQuarantine : TAINT > 0 || ONTIMEOUT != 0 -> quarantine_set()
+deliver           : TAINT <= 0 -> move_to_inbox()
+record            : 1 -> write_verdicts()

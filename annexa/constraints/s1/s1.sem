@@ -1,0 +1,33 @@
+# Sentinel-1 SAR space packets (ISPs) as Behavior Algebra actions. Field meanings:
+# S1-IF-ASD-PL-0007 issue 13 section 3 (the packet) and S1PD.SP.00110.ASTR Table 9 (the
+# ground station's annotation record, fields A_*). docs/sentinel1-packet-front-end.md.
+#
+#   receivePacket  T0: one packet as decoded, with its annotation record (A_PRESENT -1:
+#                  no annotation file, 0: no record for this packet, 1: record read)
+#   storePacket    T1: one stored packet relative to the stream so far; the window is the
+#                  last packets, LAST = 1 on the newest
+#   ancBlock       T2: one closed run of the 64-word ancillary block (words 1-22: position,
+#                  velocity and their time stamp)
+#   unit           T2: the complete file
+#
+# Constants come from the node config (policy). For the three EXPECT_ constants -1 means
+# not known (no check); the others are limits and must be set.
+
+const EXPECT_DTID
+const EXPECT_ECC
+const EXPECT_RXCH
+const A_LEN_OFFSET
+const R_MIN_KM
+const R_MAX_KM
+const V_MIN_MS
+const V_MAX_MS
+const MAX_DT_US
+
+receivePacket(VERSION, TYPE, SHF, PID, PCAT, SEQ_FLAGS, SEQ, PDL, LEN, LEN_MOD4, SYNC_OK, DTID, ECC, TEST_MODE, RX_CH,
+              WIDX, SPCT, PRICT, ERR_FLAG, BAQ_MODE, SIG_TYPE, SWATH, NQ,
+              A_PRESENT=-1, A_LEN=-1, A_FRAMES=-1, A_MISSING=-1, A_CHANNEL=-1) : 1 ->
+storePacket(FIRST, LAST, SEQ, SPCT, PRICT, D_SEQ, D_SPCT, D_PRICT, D_TIME_US, SAME_DTID, SAME_ECC, SAME_ICID, SAME_RXCH,
+            DUP, OLDER, LOST, WIDX, PREV_WIDX=-1, SIG_TYPE, SWATH) : 1 ->
+ancBlock(N_WORDS, COMPLETE, PVT_OK, R_KM=-1, V_MS=-1, FIRST, SAME_STAMP=-1, PVT_DIFF=-1, STAMP_BACK=-1) : 1 ->
+unit(PACKETS, BYTES, MALFORMED, SKIPPED, TRAILING, A_RECORDS=-1, A_STRAY, GAPS, LOST, DUPS, OLDERS, BLOCKS,
+     KNOWN=-1, SIZE_OK=-1, MD5_OK=-1) : 1 ->

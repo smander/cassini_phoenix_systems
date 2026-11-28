@@ -1,0 +1,50 @@
+# Bundle Protocol semantics for annexa-node (Behavior Algebra semantics file, v3).
+#
+#   [event] action(FIELD[=absent], ...) : precondition -> effects
+#   state NAME = value      a state variable, carried along the observed behaviour
+#   const NAME              a constant, set from the node config (policy section)
+#
+# Every observed part, set and unit is a behaviour over these actions; the rules
+# (P patterns, S specifications) are written over their fields. A field missing from
+# an observed equation takes its absent value (=-1 below, else 0). Field meanings:
+# docs/bp-features-and-attacks.md section 1.
+
+state HELD = 0
+
+const SKEW_MS
+const MAX_LIFETIME_MS
+const MAX_TOTAL
+const MAX_OPEN
+const MAX_HOLD_MS
+const MIN_FRAG
+const REQUIRE_CRC
+const REQUIRE_BIB
+
+# T0, and the arrival part of T1: one action per arriving bundle or fragment
+receiveFrag(OFF=-1, LEN, TOTAL=-1, HDR=-1, HDR_MAGIC_OK=-1, HDR_TYPE=-1, HDR_SET=-1,
+            VERSION, FLAGS, F_FRAG, F_ADMIN, F_MNF, F_APPACK, F_STATUSTIME, F_RPT, F_RESV,
+            CRC_TYPE, CRC_OK=-1, DST_SCHEME, DST_NODE, DST_SVC, SRC_SCHEME, SRC_NODE, SRC_SVC,
+            RPT_NODE, RPT_SVC, CREATED, SEQ, LIFETIME,
+            N_BLOCKS, PREV_BLK, AGE=-1, HOPS=-1, HOP_LIMIT=-1, BIB, BCB,
+            WIRE, PREV_CL, ARR, CONTACT, C_FROM, IN_WIN, W_ELAPSED=-1, W_LEFT=-1, C_BYTES, C_BUDGET,
+            REMAIN, FUTURE, AGE_GAP, NEXT_OUT=-1, OPEN_SETS, DUP,
+            N_PAYLOAD=1, PAYLOAD_LAST=1, PAYLOAD_BLKNUM_OK=1, DUP_BLKNUM, UNK_BLOCKS, UNK_DELETE, BLK_CRC_BAD,
+            NONREPL_EXT, SEC_TGT_BAD, BCB_ON_PRIMARY, BIB_ON_BCB, BIB_ON_PAYLOAD, SEC_CTX=-1, TRAILING,
+            CBOR_CANON=1, SRC_PLAUSIBLE=-1) : 1 ->
+
+# T1: the store view, offset order, framed by zero-length entries at 0 and at the total;
+# OVL/OVL_DIFF from the shadow copy (bytes overlapping / differing from bytes held)
+storeFrag(OFF, LEN, TOTAL, MORE, OVL, OVL_DIFF, COVERED, PREFIX, N_FRAGS, SET_AGE,
+          HDR=-1, HDR_MAGIC_OK=-1, HDR_TYPE=-1, HDR_SET=-1, SEQ) : 1 ->
+
+# T1, node-wide: one per fragment held for an incomplete unit, then the node's state.
+# Node-wide hits are node findings (kind N): reported, never a taint on a set, so a flood
+# of partial sets cannot get good units quarantined.
+holdFrag(LEN) : 1 -> HELD += LEN
+nodeState(OPEN_SETS, HELD_BYTES, SETS) : 1 ->
+
+# T2: the combined unit (SRC 1 = this node's shadow copy, 2 = delivered by ION). SNT2 units
+# fill MAGIC_OK..BODY_CRC_OK; Copernicus products (envelope CPR1) fill PRODUCT..MD5_OK,
+# checked against the uplinked catalogue (size and MD5 as CDSE publishes them).
+unit(SIZE, SRC, MAGIC_OK=-1, TYPE=-1, DECLARED=-1, ACTUAL=-1, BODY_CRC_OK=-1, SHADOW_MATCH=-1, SET=-1, SEQ=-1,
+     PRODUCT=-1, ENVELOPE_OK=-1, PRODUCT_KNOWN=-1, SIZE_OK=-1, MD5_OK=-1) : 1 ->

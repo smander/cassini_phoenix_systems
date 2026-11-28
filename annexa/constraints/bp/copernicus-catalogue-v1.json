@@ -1,0 +1,23 @@
+{
+ "source": "test bed: synthetic products standing in for Copernicus Data Space Ecosystem entries (seed 1)",
+ "products": [
+  {
+   "name": "S2B_MSIL2A_20261101T091019_N0511_R050_T35UQR_20261101T120000.SAFE.zip",
+   "id": "531797b76f523faa443ec5e4e1d6145ea067",
+   "size": 1000000,
+   "md5": "df2eceb1fa6095e70c668754e09a8248"
+  },
+  {
+   "name": "S1A_IW_GRDH_1SDV_20261102T043512_20261102T043537_061234_07A1B2_C3D4.SAFE.zip",
+   "id": "de460b3bd79d87a05759bd5d2856d75b97b5",
+   "size": 2000000,
+   "md5": "2182e1ed6555c824f3ea8e099f289911"
+  },
+  {
+   "name": "S3B_OL_2_WFR____20261103T084512_20261103T084812_20261103T110000_0180_078_221_2160_MAR_O_NR_003.SEN3.zip",
+   "id": "011021ba59cdd090d3ab7a6aa23029fdd515",
+   "size": 3000000,
+   "md5": "9083a0e57fd1591987738d04c6c33d15"
+  }
+ ]
+}

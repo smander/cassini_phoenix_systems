@@ -1,0 +1,10 @@
+{
+ "protocol": "cfdp",
+ "limits": {"window": 8, "max_records": 200, "max_transfers": 4, "max_file": 4194304, "max_segment": 65535,
+            "stack_bytes": 8192, "budget": 1000000},
+ "policy": {"expect_src": -1, "expect_dst": -1, "allow_null_checksum": 0, "require_checksum": -1,
+            "allow_absolute_destination": 0, "allow_filestore_requests": 0, "allow_fault_override": 0,
+            "allow_proxy_operations": 0, "class1_only": 0, "max_repeats": 3,
+            "max_options": 4},
+ "content_package": ""
+}

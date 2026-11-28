@@ -1,0 +1,37 @@
+# The checking process of annexa-node: Behavior Algebra process equations over the
+# gate's actions (constraints/gate.sem). The interpreter (src/ba/interp.c) runs it;
+# the daemon only turns sockets, timers and directory scans into its four events
+# (recv, contactEnd, holdExpired, delivered). In P + Q the first branch whose first
+# action is enabled is taken. This file is uplinked, hashed and checked at load:
+# every cycle passes an event, every choice has an enabled branch, and nothing is
+# passed, released or delivered before its tier's checks on that path.
+
+B(Gate) = B(Part) + B(Checkpoint) + B(Timeout) + B(Delivery),
+
+# T0: every part, on arrival. A datagram that does not decode is malformed: it joins no
+# set, so T0's mode alone decides it (quarantine in enforce, forward unchanged in measure)
+B(Part) = recv . ( malformed . record . ( quarantine . B(Gate) + forward . B(Gate) )
+                 + features . checkP0 . checkS0 . ( clean0 + flag0 ) . B(Collect) ),
+
+# T1: the part joins its set (and the shadow copy); the set is checked with it included
+B(Collect) = store . checkP1 . checkS1 . ( clean1 + flag1 ) . record . B(Route),
+
+# measure: pass at once; enforce: hold until the set is decided, quarantine if tainted
+B(Route) = quarantine . B(Gate)
+         + hold . ( complete . B(Unit) + incomplete . B(Gate) )
+         + pass . ( complete . B(Unit) + incomplete . B(Gate) ),
+
+# T2: the combined unit (this node's shadow copy), then the set is decided
+B(Unit) = checkP2 . checkS2 . ( clean2 + flag2 ) . record . ( quarantine . B(Gate) + release . B(Gate) ),
+
+# T1 again at every contact end: MORE changes, so gaps may now be final
+B(Checkpoint) = contactEnd . B(EachSet),
+B(EachSet) = nextSet . checkP1 . checkS1 . ( clean1 + flag1 ) . record . ( quarantine . B(EachSet) + keep . B(EachSet) )
+           + noMoreSets . B(Gate),
+
+# a held set that was not decided in time: checked once more, then the timeout policy
+B(Timeout) = holdExpired . checkP1 . checkS1 . ( clean1 + flag1 ) . record
+             . ( timeoutQuarantine . B(Gate) + timeoutRelease . B(Gate) ),
+
+# T2 at the destination: a unit ION delivered, before the application reads it
+B(Delivery) = delivered . checkP2 . checkS2 . ( clean2 + flag2 ) . record . ( quarantine . B(Gate) + deliver . B(Gate) ),

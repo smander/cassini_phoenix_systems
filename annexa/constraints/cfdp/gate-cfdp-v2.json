@@ -1,0 +1,54 @@
+{
+ "version": 2,
+ "format": "annexa-gate",
+ "engine": "annexa-node/1",
+ "issued_by": "CFDP front-end: T0 PDU, T1 transfer and shadow file, T2 reassembled file",
+ "valid_from": 1700000000,
+ "valid_until": 1900000000,
+ "signature": null,
+ "semantics": "cfdp.sem",
+ "semantics_sha256": "496afa69292fdc69899ad3e78cd2b3d32d94eba589fcc9b4b3f4917561c7e4b1",
+ "tiers": {
+  "t0": {
+   "rules": "t0-cfdp-v2.pat",
+   "specs": "t0-spec-cfdp-v2.pat",
+   "mode": "measure",
+   "spec_mode": "measure",
+   "sha256": {
+    "rules": "397a0360cbd8d435b0b79cc54f91364a2cfbb62748b99516630e85db72d3d811",
+    "specs": "6c17849e4a2382b25ae7d4a872d080b32fc9033363026c14a2b3e646591fc4f0"
+   }
+  },
+  "t1": {
+   "rules": "t1-cfdp-v2.pat",
+   "specs": "t1-spec-cfdp-v2.pat",
+   "mode": "measure",
+   "spec_mode": "measure",
+   "sha256": {
+    "rules": "cff68e9bc6b3ecbff4047220e01d4f9464d77919887d944f954dd59df83ec422",
+    "specs": "78f44ac92e83beff6746411b636bb5fac0f1bcc3e03d14b877f9c112e3bc2f39"
+   }
+  },
+  "t2": {
+   "rules": "t2-cfdp-v2.pat",
+   "specs": "t2-spec-cfdp-v2.pat",
+   "mode": "measure",
+   "spec_mode": "measure",
+   "sha256": {
+    "rules": "97801e17b0ae4beb85f645f5296de78b116d026b2f9c34a37142eed9caf4a735",
+    "specs": "6847dddbeb1777ec3a668e4586ad20955df7c9f18af87e8d8fc58477d3f9c09f"
+   }
+  }
+ },
+ "gate": {
+  "semantics": "cgate.sem",
+  "process": "cgate.ba",
+  "audit": "cgate-audit.pat",
+  "sha256": {
+   "semantics": "02e570d9617510d9e8fc3c8464cf09c91ee765457252278c940f4e891d6c6fb3",
+   "process": "c5d941bfa6447dc886526c5fddd2d23584a3acb5126ee667fea6f8cc919ccb00",
+   "audit": "edbacbb6c0e97a17e67fcd75d7ceceb0e7b36e8b4c9a48c65b8d15d08345e011"
+  }
+ },
+ "issued_rules": []
+}

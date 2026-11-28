@@ -1,0 +1,50 @@
+# CFDP (CCSDS 727.0-B-5) as Behavior Algebra actions. docs/cfdp-front-end.md.
+#
+#   receivePdu  T0: one PDU as decoded (DIRECTIVE -1: a File Data PDU; LATE 1: it belongs
+#               to a transfer the gate has already decided; TRAILING: octets after the PDU
+#               in its record; NOT_HELD 1: its transfer found no free slot, now or before).
+#               64-bit offsets and sizes are given as at most 2^63 - 1, never negative.
+#               Options (5.4): TLV_OK 0: one runs past the PDU or its own fields do not fit;
+#               TLV_N: how many options; TLV_BAD: options this PDU must not carry; FILESTORE_REQ, FAULT_OVERRIDE,
+#               RESERVED_MSG ("cfdp" messages: proxy and directory operations): how many.
+#               Destination name of a Metadata PDU: DST_PARENT 1: a ".." component;
+#               DST_ABSOLUTE 1: starts with '/'; NAME_CTRL 1: a control octet, a zero octet
+#               or a backslash in either name. NAK_OK 0: a NAK whose scope or segment
+#               request runs backwards or leaves the scope. REPEATS: for a Metadata, EOF or
+#               Finished of a transfer already decided, how many came after its end.
+#   metaPdu, storeSeg, eofPdu
+#               T1: what one PDU did to its transfer; the window is the transfer's last
+#               PDUs, LAST = 1 on the newest. The gate assembles the file as the standard
+#               tells a receiver to (the first arrival wins) and compares repeated data.
+#               HDR_SAME 0: the PDU's header (version, mode, CRC and large-file flags, ID
+#               lengths) differs from the transfer's first stored PDU. FAULTS_IGNORED: fault
+#               handler overrides to "ignore" in the transfer's Metadata.
+#   file        T2: the reassembled file
+#
+# Constants come from the node config (policy). For EXPECT_SRC, EXPECT_DST and
+# REQUIRE_CHECKSUM -1 means not set (no check); the others are limits and switches.
+
+const EXPECT_SRC
+const EXPECT_DST
+const ALLOW_NULL_CHECKSUM
+const REQUIRE_CHECKSUM
+const MAX_FILE
+const MAX_SEGMENT
+const ALLOW_ABSOLUTE_DESTINATION
+const ALLOW_FILESTORE_REQUESTS
+const ALLOW_FAULT_OVERRIDE
+const ALLOW_PROXY_OPERATIONS
+const CLASS1_ONLY
+const MAX_REPEATS
+const MAX_OPTIONS
+
+receivePdu(VERSION, TYPE, DIRECTION, MODE, CRC_FLAG, LARGE, DATA_LEN, SRC, SEQ, DST, DIRECTIVE=-1, BODY_OK=1,
+           OFF=-1, LEN=-1, COND=-1, FILE_SIZE=-1, CKSUM_TYPE=-1, LATE, TRAILING, NOT_HELD,
+           TLV_OK=1, TLV_N, TLV_BAD, FILESTORE_REQ, FAULT_OVERRIDE, RESERVED_MSG, DST_PARENT, DST_ABSOLUTE, NAME_CTRL,
+           NAK_OK=1, REPEATS) : 1 ->
+metaPdu(LAST, FIRST, SAME, SIZE, CKSUM_TYPE, EOF_SIZE=-1, COVERED, N_SEGS, MAX_END, HDR_SAME=1, FAULTS_IGNORED) : 1 ->
+storeSeg(LAST, OFF, LEN, OVL, OVL_DIFF, NEW, BEYOND, HAVE_META, HAVE_EOF, COVERED, N_SEGS, MAX_END, HDR_SAME=1,
+         FAULTS_IGNORED) : 1 ->
+eofPdu(LAST, FIRST, SAME, COND, SIZE, META_SIZE=-1, COVERED, MAX_END, HDR_SAME=1, FAULTS_IGNORED) : 1 ->
+file(SIZE, COMPLETE, MISSING, HAVE_META, HAVE_EOF, CKSUM_TYPE=-1, CKSUM_OK=-1, DIFF_BYTES, CONTENT_OK=-1,
+     KNOWN=-1, SIZE_OK=-1, MD5_OK=-1) : 1 ->

@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "format": "annexa-gate",
+ "engine": "annexa-node/1",
+ "issued_by": "Sentinel-1 packet front-end: T0 packet, T1 stream window, T2 ancillary block and file",
+ "valid_from": 1700000000,
+ "valid_until": 1900000000,
+ "signature": null,
+ "semantics": "s1.sem",
+ "semantics_sha256": "f271c8ecbde1508c1a5bac1664bca4dfdaf796c1f5322ed59db0e60937a1099f",
+ "tiers": {
+  "t0": {
+   "rules": "t0-s1-v1.pat",
+   "specs": "t0-spec-s1-v1.pat",
+   "mode": "measure",
+   "spec_mode": "measure",
+   "sha256": {
+    "rules": "288c88a6e516c58b87670d95b4648d1c9a730d8f921606823492dc00c385519e",
+    "specs": "0424660710433e961f6f306271e29505e9afe4f8e524633d1d2726aa389ea67f"
+   }
+  },
+  "t1": {
+   "rules": "t1-s1-v1.pat",
+   "specs": "t1-spec-s1-v1.pat",
+   "mode": "measure",
+   "spec_mode": "measure",
+   "sha256": {
+    "rules": "922d413734bd53ecb60a54db0cc0aa5cad8f940e5db87c08498310de81e97937",
+    "specs": "4a4e7e404deaa1f6938d9c6e9694709831e22932e90114cefcea66fb4cfe47b8"
+   }
+  },
+  "t2": {
+   "rules": "t2-s1-v1.pat",
+   "specs": "t2-spec-s1-v1.pat",
+   "mode": "measure",
+   "spec_mode": "measure",
+   "sha256": {
+    "rules": "797aa28828aafd234c9c8be3d792bbfd4e5cc0afa6015fdeebf3a36d90b1a004",
+    "specs": "2fb193ae17952aecf3600733fe46b20b5d5d855ac38d1ac82520b10506b6ddcb"
+   }
+  }
+ },
+ "gate": {
+  "semantics": "sgate.sem",
+  "process": "sgate.ba",
+  "audit": "sgate-audit.pat",
+  "sha256": {
+   "semantics": "b4df277b22fc73e47078a965775b49693e06f6c64c4684f2fa1764af03d53361",
+   "process": "d1952181c5da1859041899044a3715317fe906bb95ca9c5e0f9ece50c18916d6",
+   "audit": "657830d0f5a2469c8555ed06f8b317f73d266f69fc5bdb462958acaf9ec0a80d"
+  }
+ },
+ "issued_rules": []
+}

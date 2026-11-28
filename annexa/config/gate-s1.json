@@ -1,0 +1,15 @@
+{
+ "protocol": "s1-isp",
+ "limits": {"window": 8, "max_records": 200, "stack_bytes": 8192, "budget": 1000000},
+ "policy": {
+  "expect_dtid": -1,
+  "expect_ecc": -1,
+  "expect_rxch": -1,
+  "a_len_offset": 0,
+  "r_min_km": 6950,
+  "r_max_km": 7200,
+  "v_min_ms": 7000,
+  "v_max_ms": 8000,
+  "max_dt_us": 2000000
+ }
+}

@@ -1,0 +1,62 @@
+# The stream gate's own actions: the primitives of the checking process for a packet
+# stream (constraints/sgate.ba). Same form and same interpreter as gate.sem:
+#
+#   [event] action : precondition -> effects
+#
+# Effects VAR := expr and VAR += expr are done by the BA interpreter; name() and
+# VAR := name() by the action's C primitive (src/stream/sgate.c). In a choice P + Q the
+# first branch whose first action is enabled is taken. TAINT belongs to the whole stream
+# (one file) and is never cleared: one flag by an enforcing tier keeps the file back.
+
+fields STREAM, UNIT, TAINTED
+
+state MODE0 = 0
+state MODE1 = 0
+state MODE2 = 0
+state SPECMODE0 = 0
+state SPECMODE1 = 0
+state SPECMODE2 = 0
+state DECODED = 0
+state BLOCK = 0
+state TAINT = 0
+state FLAGGED = 0
+state P0 = 0
+state S0 = 0
+state P1 = 0
+state S1 = 0
+state P2 = 0
+state S2 = 0
+state ERR = 0
+
+# --- events: the next packet of the file, and the end of the file ---
+event recv        : 1 -> FLAGGED := 0, ERR := 0, BLOCK := 0, DECODED := decode()
+event endOfStream : 1 -> FLAGGED := 0, ERR := 0, DECODED := 1, BLOCK := close_run()
+
+# --- building the observed behaviour ---
+malformed : DECODED == 0 -> TAINT += MODE0, FLAGGED := 1, ERR := mark_stream()
+features  : DECODED != 0 -> fill_packet()
+store     : 1 -> BLOCK := store_add()
+blockDone : BLOCK != 0 -> select_block()
+blockOpen : BLOCK == 0 ->
+fileUnit  : 1 -> select_unit()
+
+# --- checking: every rule of the tier on the tier's behaviour ---
+checkP0 : 1 -> P0 := match_packet(), ERR := check_error()
+checkS0 : 1 -> S0 := conform_packet(), ERR := check_error()
+checkP1 : 1 -> P1 := match_window(), ERR := check_error()
+checkS1 : 1 -> S1 := conform_window(), ERR := check_error()
+checkP2 : 1 -> P2 := match_unit(), ERR := check_error()
+checkS2 : 1 -> S2 := conform_unit(), ERR := check_error()
+
+# --- verdicts ---
+clean0 : P0 == 0 && (S0 == 0 || SPECMODE0 == 0) && ERR == 0 ->
+flag0  : P0 != 0 || (S0 != 0 && SPECMODE0 != 0) || ERR != 0 -> TAINT += MODE0, FLAGGED := 1, ERR := mark_stream()
+clean1 : P1 == 0 && (S1 == 0 || SPECMODE1 == 0) && ERR == 0 ->
+flag1  : P1 != 0 || (S1 != 0 && SPECMODE1 != 0) || ERR != 0 -> TAINT += MODE1, FLAGGED := 1, ERR := mark_stream()
+clean2 : P2 == 0 && (S2 == 0 || SPECMODE2 == 0) && ERR == 0 ->
+flag2  : P2 != 0 || (S2 != 0 && SPECMODE2 != 0) || ERR != 0 -> TAINT += MODE2, FLAGGED := 1, ERR := mark_stream()
+
+# --- actions on the result: the file is the unit that is handed on or kept back ---
+deliver    : TAINT <= 0 -> move_to_inbox()
+quarantine : TAINT > 0 -> quarantine_stream()
+record     : 1 -> write_verdicts()
