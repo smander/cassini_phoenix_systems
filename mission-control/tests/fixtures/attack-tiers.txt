@@ -1,0 +1,59 @@
+# The tier that catches each attack first in
+#   python3 mission-control/bench.py attacks --packets 700 --small
+# (700 generated short packets, seed 1), as the report names it. The tier comes from the
+# "alone" mode: the CFDP tiers in enforce mode and the packet check with the packet gate's
+# settings, without the published MD5 and size and without the annotation
+# (mission-control/tiers.py). tests/scripts.sh checks the run against this file.
+#
+# sum_preserving_swap is packets T0 here: the two swapped words fall in a packet header of
+# these short packets, so the packet check sees them. In real packets they fall in the radar
+# samples, and only the published MD5 catches the swap (results/attacks.md).
+#
+# attack                    first tier
+duplicate                   packets T1
+dropped_run                 packets T1
+swapped                     packets T1
+replayed_old                packets T1
+word_rewritten              packets T2
+orbit_shift                 packets T2
+spliced                     packets T0
+broken_sync                 packets T0
+wrong_length                packets T2
+channel_swapped             packets T0
+payload_changed             published checksum
+index_jump                  packets T1
+tail_orbit                  packets T2
+junk_gap                    packets T2
+truncated_file              packets T2
+forged_first                CFDP T1
+rewrite_after               CFDP T1
+overlap_shifted             CFDP T1
+meta_null_first             CFDP T0
+meta_null_and_forged        CFDP T0
+meta_renamed                CFDP T1
+beyond_size                 CFDP T1
+eof_size_wrong              CFDP T1
+eof_checksum_wrong          CFDP T2
+missing_segment             CFDP T2
+sum_preserving_swap         packets T0
+truncated_pdu               CFDP T2
+bad_crc                     CFDP T2
+late_segment                CFDP T0
+wrong_destination           CFDP T0
+trailing                    CFDP T0
+cancel_then_continue        CFDP T1
+checksum_unverifiable       CFDP T0
+name_escapes                CFDP T0
+name_absolute               CFDP T0
+name_length_overrun         CFDP T0
+filestore_delete            CFDP T0
+faults_ignored_and_forged   CFDP T0
+proxy_put                   CFDP T0
+option_overrun              CFDP T0
+eof_five_options            CFDP T0
+mode_changed                CFDP T1
+offset_near_4g              CFDP T0
+data_before_metadata        CFDP T1
+nak_backwards               CFDP T0
+late_eof_replayed           CFDP T0
+cargo_missing_packet        packets T1

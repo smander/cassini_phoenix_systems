@@ -1,0 +1,77 @@
+# The demo: satellite -> annexa -> ground, and the web page. Run from anywhere with
+#   docker compose -p annexa-demo -f deploy/docker-compose.yml up -d
+# and on the internet-facing server with deploy/docker-compose.server.yml added (restart: unless-stopped):
+#   docker compose -p annexa-demo -f deploy/docker-compose.yml -f deploy/docker-compose.server.yml up -d
+# It is separate from the ION test bed (docker-compose.yml in the project root, project "annexa"). See deploy/README.md.
+# Every container sees the shared folders at the same paths: /run/demo/{control,records,ground,reports}, /data/datasets.
+name: annexa-demo
+
+x-user: &user "1000:1000"
+
+services:
+  annexa:
+    image: annexa-demo/annexa
+    build: {context: .., dockerfile: deploy/annexa.Dockerfile}
+    pull_policy: build  # the images are built here, never pulled (the names only look like registry names)
+    user: *user
+    restart: "no"       # deploy/docker-compose.server.yml: unless-stopped, for the server
+    init: true          # a small init as PID 1: signals reach the program, exited children are reaped
+    environment: [CONTROL=/run/demo/control, RECORDS=/run/demo/records, LISTEN=4100, "FORWARD=ground:4200", "RATE=${DEMO_FWD_RATE:-4000000}"]
+    volumes:
+      - ${DEMO_RUNS:-../runs/demo}/control:/run/demo/control:ro
+      - ${DEMO_RUNS:-../runs/demo}/records:/run/demo/records
+    networks: [uplink, downlink]
+    depends_on: [ground]
+
+  satellite:
+    image: annexa-demo/mission-control
+    build: {context: .., dockerfile: deploy/mission-control.Dockerfile}
+    pull_policy: build  # the images are built here, never pulled (the names only look like registry names)
+    user: *user
+    restart: "no"       # deploy/docker-compose.server.yml: unless-stopped, for the server
+    init: true          # a small init as PID 1: signals reach the program, exited children are reaped
+    command: [python3, mission-control/satellite.py, --datasets, /data/datasets, --to, "annexa:4100", --listen, "4300", --rate, "${DEMO_SAT_RATE:-8000000}"]
+    volumes:
+      - ${DEMO_DATASETS:-../datasets}:/data/datasets:ro
+    networks: [uplink, ctl]
+
+  ground:
+    image: annexa-demo/mission-control
+    build: {context: .., dockerfile: deploy/mission-control.Dockerfile}
+    pull_policy: build  # the images are built here, never pulled (the names only look like registry names)
+    user: *user
+    restart: "no"       # deploy/docker-compose.server.yml: unless-stopped, for the server
+    init: true          # a small init as PID 1: signals reach the program, exited children are reaped
+    command: [python3, mission-control/ground.py, --listen, "4200", --control, /run/demo/control, --out, /run/demo/ground, --incomplete-s, "5"]
+    volumes:
+      - ${DEMO_RUNS:-../runs/demo}/control:/run/demo/control:ro
+      - ${DEMO_RUNS:-../runs/demo}/ground:/run/demo/ground
+    networks: [downlink]
+
+  web:
+    image: annexa-demo/mission-control
+    build: {context: .., dockerfile: deploy/mission-control.Dockerfile}
+    pull_policy: build  # the images are built here, never pulled (the names only look like registry names)
+    user: *user
+    restart: "no"       # deploy/docker-compose.server.yml: unless-stopped, for the server
+    init: true          # a small init as PID 1: signals reach the program, exited children are reaped
+    command: [python3, mission-control/web.py, --root, /run/demo, --datasets, /data/datasets, --satellite, "http://satellite:4300",
+              --idle-close-s, "3", --port, "8080", --host, 0.0.0.0,
+              --rate, "${DEMO_SAT_RATE:-8000000}", --fwd-rate, "${DEMO_FWD_RATE:-4000000}",   # the pass's waits follow both rates
+              --neural, "${DEMO_NEURO_MODE:-report}"]   # the neural decision of a pass that names none: report, either, both
+    ports:
+      - "${DEMO_PORT:-8080}:8080"
+    volumes:
+      - ${DEMO_DATASETS:-../datasets}:/data/datasets:ro
+      - ${DEMO_RUNS:-../runs/demo}/control:/run/demo/control
+      - ${DEMO_RUNS:-../runs/demo}/records:/run/demo/records:ro
+      - ${DEMO_RUNS:-../runs/demo}/ground:/run/demo/ground:ro
+      - ${DEMO_RUNS:-../runs/demo}/reports:/run/demo/reports
+    networks: [ctl, front]
+    depends_on: [satellite, annexa, ground]
+
+networks:           # annexa is on uplink and downlink only: it reaches the satellite and the ground, never web
+  uplink: {internal: true}     # satellite -> annexa
+  downlink: {internal: true}   # annexa -> ground
+  ctl: {internal: true}        # web -> satellite (control, 4300/tcp)
+  front:                       # web only: the published port needs a network that is not internal

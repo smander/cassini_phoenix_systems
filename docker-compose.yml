@@ -1,0 +1,28 @@
+# The Docker test bed (docs/testbed.md): three ION nodes. n1 = sender side, n2 = satellite relay,
+# n3 = ground dish. ION's CFDP (cfdptest) on n1 sends a file inside bundles; the bundle gates on
+# n2 and n3 pass the bundles on and record them (testbed/cfdp_ion.py).
+name: annexa
+services:
+  n1:
+    image: annexa-ion:4.2.0
+    hostname: n1
+    container_name: annexa-n1
+    command: ["/work/testbed/node_entry.sh", "1"]
+    volumes: [".:/work"]
+    shm_size: "256m"
+  n2:
+    image: annexa-ion:4.2.0
+    hostname: n2
+    container_name: annexa-n2
+    command: ["/work/testbed/node_entry.sh", "2"]
+    environment: ["GATE_PROFILE=${GATE_PROFILE:-}"]
+    volumes: [".:/work"]
+    shm_size: "256m"
+  n3:
+    image: annexa-ion:4.2.0
+    hostname: n3
+    container_name: annexa-n3
+    command: ["/work/testbed/node_entry.sh", "3"]
+    environment: ["GATE_PROFILE=${GATE_PROFILE:-}"]
+    volumes: [".:/work"]
+    shm_size: "256m"

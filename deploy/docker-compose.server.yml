@@ -1,0 +1,13 @@
+# For the internet-facing server: the demo's services come back after a crash or a reboot. Use it on top of the
+# main file (see deploy/README.md):
+#   docker compose -p annexa-demo -f deploy/docker-compose.yml -f deploy/docker-compose.server.yml up -d
+# A restarted web server ends a pass it cut off (control/<id>/end), so annexa and the ground do not take it up again.
+services:
+  annexa:
+    restart: unless-stopped
+  satellite:
+    restart: unless-stopped
+  ground:
+    restart: unless-stopped
+  web:
+    restart: unless-stopped

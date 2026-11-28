@@ -1,0 +1,1883 @@
+{
+ "model": {
+  "train": [
+   {
+    "dir": "datasets/product-train",
+    "name": "S1D_IW_RAW__0SDV_20261118T173833_20261118T173905_005525_00A91D_EE9B.SAFE",
+    "role": "train",
+    "pieces": {
+     "vh": [
+      20,
+      23
+     ],
+     "vv": [
+      21,
+      25
+     ]
+    }
+   }
+  ],
+  "validate": [
+   {
+    "dir": "datasets/product-validate",
+    "name": "S1D_IW_RAW__0SDV_20261118T173833_20261118T173905_005525_00A91D_EE9B.SAFE",
+    "role": "validate",
+    "pieces": {
+     "vh": [
+      24,
+      24
+     ],
+     "vv": [
+      26,
+      27
+     ]
+    }
+   }
+  ],
+  "threshold": 64.39936981201171
+ },
+ "datasets": {
+  "datasets/product-validate": {
+   "rows": [
+    {
+     "dataset": "datasets/product-validate",
+     "role": "validate",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part024",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 53.666141510009766,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 1849,
+     "top": [
+      [
+       399,
+       53.666141510009766
+      ],
+      [
+       419,
+       45.981300354003906
+      ],
+      [
+       1829,
+       36.19691848754883
+      ],
+      [
+       400,
+       4.623701572418213
+      ],
+      [
+       1830,
+       1.0019019842147827
+      ]
+     ],
+     "seconds": 0.15966287500000043
+    },
+    {
+     "dataset": "datasets/product-validate",
+     "role": "validate",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part026",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 47.73854064941406,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 1966,
+     "top": [
+      [
+       1789,
+       47.73854064941406
+      ],
+      [
+       1769,
+       34.214359283447266
+      ],
+      [
+       201,
+       23.830963134765625
+      ],
+      [
+       221,
+       21.029964447021484
+      ],
+      [
+       1781,
+       16.317888259887695
+      ]
+     ],
+     "seconds": 0.17350154200000034
+    },
+    {
+     "dataset": "datasets/product-validate",
+     "role": "validate",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part027",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 36.410133361816406,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 1253,
+     "top": [
+      [
+       1233,
+       36.410133361816406
+      ],
+      [
+       1234,
+       1.348227858543396
+      ],
+      [
+       77,
+       0.30405640602111816
+      ],
+      [
+       71,
+       0.2201155424118042
+      ],
+      [
+       68,
+       0.19479547441005707
+      ]
+     ],
+     "seconds": 0.10871216700000019
+    }
+   ],
+   "summary": {
+    "false_alarms": [],
+    "clean_scored": 3,
+    "validate_max": 53.666141510009766,
+    "attacks": {},
+    "payload_changed": "not in the dataset",
+    "slowest_seconds": 0.17350154200000034
+   }
+  },
+  "datasets/product": {
+   "rows": [
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "S1D_IW_RAW__0SDV_20261118T173833_20261118T173905_005525_00A91D_EE9B.SAFE-report-20261118T181151.pdf",
+     "attack": null,
+     "meant": null,
+     "measurement": false,
+     "scored": false,
+     "why": "not measurement data",
+     "score": null,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": null,
+     "packets": null,
+     "top": [],
+     "seconds": null
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "manifest.safe",
+     "attack": null,
+     "meant": null,
+     "measurement": false,
+     "scored": false,
+     "why": "not measurement data",
+     "score": null,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": null,
+     "packets": null,
+     "top": [],
+     "seconds": null
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d-annot.dat",
+     "attack": null,
+     "meant": null,
+     "measurement": false,
+     "scored": false,
+     "why": "not measurement data",
+     "score": null,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": null,
+     "packets": null,
+     "top": [],
+     "seconds": null
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d-index.dat",
+     "attack": null,
+     "meant": null,
+     "measurement": false,
+     "scored": false,
+     "why": "not measurement data",
+     "score": null,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": null,
+     "packets": null,
+     "top": [],
+     "seconds": null
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part001",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 335.2675476074219,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 1788,
+     "top": [
+      [
+       209,
+       335.2675476074219
+      ],
+      [
+       1765,
+       298.88824462890625
+      ],
+      [
+       216,
+       2.3702688217163086
+      ],
+      [
+       1773,
+       2.159404754638672
+      ],
+      [
+       1772,
+       2.0919265747070312
+      ]
+     ],
+     "seconds": 0.17507704199999807
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part002",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 330.0889892578125,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2081,
+     "top": [
+      [
+       1395,
+       330.0889892578125
+      ],
+      [
+       1403,
+       2.3358049392700195
+      ],
+      [
+       793,
+       0.45128965377807617
+      ],
+      [
+       784,
+       0.41071686148643494
+      ],
+      [
+       805,
+       0.4076080620288849
+      ]
+     ],
+     "seconds": 0.1725764159999983
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part003",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 23.54460906982422,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 1854,
+     "top": [
+      [
+       731,
+       23.54460906982422
+      ],
+      [
+       751,
+       22.01032066345215
+      ],
+      [
+       732,
+       2.0927083492279053
+      ],
+      [
+       746,
+       0.5371384620666504
+      ],
+      [
+       740,
+       0.454980731010437
+      ]
+     ],
+     "seconds": 0.16836725000000285
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part004",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 54.23984909057617,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 2091,
+     "top": [
+      [
+       445,
+       54.23984909057617
+      ],
+      [
+       465,
+       45.40552520751953
+      ],
+      [
+       1875,
+       36.56183624267578
+      ],
+      [
+       1895,
+       28.72762107849121
+      ],
+      [
+       446,
+       5.660447120666504
+      ]
+     ],
+     "seconds": 0.17347945800000275
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part005",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 333.4031982421875,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 1921,
+     "top": [
+      [
+       1213,
+       333.4031982421875
+      ],
+      [
+       1220,
+       1.8256574869155884
+      ],
+      [
+       1221,
+       1.0568374395370483
+      ],
+      [
+       1219,
+       0.9790717363357544
+      ],
+      [
+       1274,
+       0.5443828105926514
+      ]
+     ],
+     "seconds": 0.17018741699999396
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part006",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 299.5744934082031,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2148,
+     "top": [
+      [
+       848,
+       299.5744934082031
+      ],
+      [
+       856,
+       2.128506898880005
+      ],
+      [
+       855,
+       1.299338936805725
+      ],
+      [
+       854,
+       0.9924497604370117
+      ],
+      [
+       849,
+       0.48661544919013977
+      ]
+     ],
+     "seconds": 0.18049920800000052
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part007",
+     "attack": "eof_checksum_wrong",
+     "meant": "CFDP T2",
+     "measurement": true,
+     "scored": false,
+     "why": "checksum_bad",
+     "score": null,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": null,
+     "packets": null,
+     "top": [],
+     "seconds": null
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part008",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 53.80229568481445,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 2313,
+     "top": [
+      [
+       1038,
+       53.80229568481445
+      ],
+      [
+       1058,
+       45.20983123779297
+      ],
+      [
+       1039,
+       3.4096994400024414
+      ],
+      [
+       1051,
+       1.544583797454834
+      ],
+      [
+       1052,
+       1.398280382156372
+      ]
+     ],
+     "seconds": 0.19250262500000304
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part009",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 333.69488525390625,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2160,
+     "top": [
+      [
+       1584,
+       333.69488525390625
+      ],
+      [
+       155,
+       36.21347427368164
+      ],
+      [
+       175,
+       31.63555145263672
+      ],
+      [
+       1591,
+       1.4389922618865967
+      ],
+      [
+       1592,
+       1.1647801399230957
+      ]
+     ],
+     "seconds": 0.18344329199999265
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part010",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 299.0412902832031,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2353,
+     "top": [
+      [
+       980,
+       299.0412902832031
+      ],
+      [
+       988,
+       4.297226905822754
+      ],
+      [
+       1743,
+       0.6357176899909973
+      ],
+      [
+       1729,
+       0.5656321048736572
+      ],
+      [
+       189,
+       0.5347638130187988
+      ]
+     ],
+     "seconds": 0.1992705840000042
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part011",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 23.664724349975586,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 2140,
+     "top": [
+      [
+       1462,
+       23.664724349975586
+      ],
+      [
+       1482,
+       21.445022583007812
+      ],
+      [
+       1463,
+       2.027143955230713
+      ],
+      [
+       1464,
+       0.9731289744377136
+      ],
+      [
+       1468,
+       0.8827083706855774
+      ]
+     ],
+     "seconds": 0.17819824999999412
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part012",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 53.8076057434082,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 2366,
+     "top": [
+      [
+       890,
+       53.8076057434082
+      ],
+      [
+       910,
+       43.99757385253906
+      ],
+      [
+       2320,
+       36.275821685791016
+      ],
+      [
+       2340,
+       25.967247009277344
+      ],
+      [
+       891,
+       3.4232637882232666
+      ]
+     ],
+     "seconds": 0.21733158300000355
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part013",
+     "attack": "duplicate",
+     "meant": "packets T1",
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 333.5866394042969,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2128,
+     "top": [
+      [
+       1384,
+       333.5866394042969
+      ],
+      [
+       1064,
+       230.10354614257812
+      ],
+      [
+       1391,
+       2.4732913970947266
+      ],
+      [
+       1390,
+       1.238269329071045
+      ],
+      [
+       1392,
+       0.9058855772018433
+      ]
+     ],
+     "seconds": 0.2005237920000127
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part014",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 330.5755310058594,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2352,
+     "top": [
+      [
+       2230,
+       330.5755310058594
+      ],
+      [
+       812,
+       299.1647644042969
+      ],
+      [
+       820,
+       3.538684844970703
+      ],
+      [
+       2238,
+       1.4736324548721313
+      ],
+      [
+       2237,
+       0.5197809934616089
+      ]
+     ],
+     "seconds": 0.19391612500000122
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part015",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 23.599979400634766,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 2144,
+     "top": [
+      [
+       1295,
+       23.599979400634766
+      ],
+      [
+       1315,
+       21.60246467590332
+      ],
+      [
+       1697,
+       0.8467454314231873
+      ],
+      [
+       1313,
+       0.7402778267860413
+      ],
+      [
+       1308,
+       0.6628125905990601
+      ]
+     ],
+     "seconds": 0.1774950829999966
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part016",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 54.04901885986328,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 2365,
+     "top": [
+      [
+       719,
+       54.04901885986328
+      ],
+      [
+       739,
+       46.45954895019531
+      ],
+      [
+       2149,
+       36.22703552246094
+      ],
+      [
+       2169,
+       35.81709289550781
+      ],
+      [
+       720,
+       3.0244665145874023
+      ]
+     ],
+     "seconds": 0.19607183299999065
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part017",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 332.6404113769531,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2125,
+     "top": [
+      [
+       1213,
+       332.6404113769531
+      ],
+      [
+       1220,
+       1.5673537254333496
+      ],
+      [
+       1221,
+       1.0827019214630127
+      ],
+      [
+       1219,
+       0.7861230373382568
+      ],
+      [
+       391,
+       0.4404503405094147
+      ]
+     ],
+     "seconds": 0.1791126670000125
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part018",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 331.0192565917969,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2350,
+     "top": [
+      [
+       2062,
+       331.0192565917969
+      ],
+      [
+       644,
+       298.7540588378906
+      ],
+      [
+       2070,
+       2.542966365814209
+      ],
+      [
+       652,
+       1.9386141300201416
+      ],
+      [
+       651,
+       1.7125369310379028
+      ]
+     ],
+     "seconds": 0.1929232079999963
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part019",
+     "attack": "orbit_shift",
+     "meant": "packets T2",
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 23.43901252746582,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 2135,
+     "top": [
+      [
+       1129,
+       23.43901252746582
+      ],
+      [
+       1149,
+       21.30538558959961
+      ],
+      [
+       685,
+       0.551787793636322
+      ],
+      [
+       1145,
+       0.4354725182056427
+      ],
+      [
+       1130,
+       0.42144107818603516
+      ]
+     ],
+     "seconds": 0.17760166600000105
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d-annot.dat",
+     "attack": null,
+     "meant": null,
+     "measurement": false,
+     "scored": false,
+     "why": "not measurement data",
+     "score": null,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": null,
+     "packets": null,
+     "top": [],
+     "seconds": null
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d-index.dat",
+     "attack": null,
+     "meant": null,
+     "measurement": false,
+     "scored": false,
+     "why": "not measurement data",
+     "score": null,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": null,
+     "packets": null,
+     "top": [],
+     "seconds": null
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part001",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 335.8561096191406,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2144,
+     "top": [
+      [
+       209,
+       335.8561096191406
+      ],
+      [
+       1765,
+       300.7549743652344
+      ],
+      [
+       1773,
+       2.533021926879883
+      ],
+      [
+       216,
+       2.516066312789917
+      ],
+      [
+       1772,
+       1.8229522705078125
+      ]
+     ],
+     "seconds": 0.17833537500000318
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part002",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 330.9034729003906,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2097,
+     "top": [
+      [
+       1039,
+       330.9034729003906
+      ],
+      [
+       1047,
+       2.5341272354125977
+      ],
+      [
+       1046,
+       0.4762379229068756
+      ],
+      [
+       434,
+       0.3929131031036377
+      ],
+      [
+       436,
+       0.38409939408302307
+      ]
+     ],
+     "seconds": 0.17301883399998985
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part003",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 44.52804183959961,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 2065,
+     "top": [
+      [
+       1947,
+       44.52804183959961
+      ],
+      [
+       1927,
+       33.793277740478516
+      ],
+      [
+       359,
+       23.75769805908203
+      ],
+      [
+       379,
+       21.11609649658203
+      ],
+      [
+       1939,
+       16.482078552246094
+      ]
+     ],
+     "seconds": 0.17118079200000125
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part004",
+     "attack": "wrong_destination",
+     "meant": "CFDP T0",
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 36.83903503417969,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 2083,
+     "top": [
+      [
+       1292,
+       36.83903503417969
+      ],
+      [
+       1312,
+       28.84879493713379
+      ],
+      [
+       1293,
+       1.911314845085144
+      ],
+      [
+       1297,
+       0.7948828935623169
+      ],
+      [
+       1294,
+       0.7881148457527161
+      ]
+     ],
+     "seconds": 0.17552895900000465
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part005",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 333.9705810546875,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2022,
+     "top": [
+      [
+       638,
+       333.9705810546875
+      ],
+      [
+       645,
+       1.8814125061035156
+      ],
+      [
+       646,
+       1.1464323997497559
+      ],
+      [
+       644,
+       1.0255208015441895
+      ],
+      [
+       699,
+       0.6851538419723511
+      ]
+     ],
+     "seconds": 0.174410041999991
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part006",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 330.4461364746094,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2064,
+     "top": [
+      [
+       1590,
+       330.4461364746094
+      ],
+      [
+       172,
+       300.27166748046875
+      ],
+      [
+       180,
+       3.2635602951049805
+      ],
+      [
+       179,
+       1.3115549087524414
+      ],
+      [
+       1597,
+       1.2857307195663452
+      ]
+     ],
+     "seconds": 0.1742095839999962
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part007",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 23.674585342407227,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 1846,
+     "top": [
+      [
+       943,
+       23.674585342407227
+      ],
+      [
+       963,
+       21.634437561035156
+      ],
+      [
+       962,
+       0.7078436613082886
+      ],
+      [
+       944,
+       0.6510422229766846
+      ],
+      [
+       945,
+       0.5572116374969482
+      ]
+     ],
+     "seconds": 0.17018599999998685
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part008",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 43.23687744140625,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 2144,
+     "top": [
+      [
+       685,
+       43.23687744140625
+      ],
+      [
+       2095,
+       36.802772521972656
+      ],
+      [
+       2115,
+       34.7214241027832
+      ],
+      [
+       665,
+       34.155120849609375
+      ],
+      [
+       677,
+       16.661191940307617
+      ]
+     ],
+     "seconds": 0.18301104200000395
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part009",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 334.5037536621094,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 1749,
+     "top": [
+      [
+       1380,
+       334.5037536621094
+      ],
+      [
+       1387,
+       1.633485198020935
+      ],
+      [
+       1388,
+       1.4944682121276855
+      ],
+      [
+       1386,
+       0.7293144464492798
+      ],
+      [
+       578,
+       0.6194317936897278
+      ]
+     ],
+     "seconds": 0.16485770900000318
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part010",
+     "attack": "rewrite_after",
+     "meant": "CFDP T1",
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 300.7259521484375,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 1942,
+     "top": [
+      [
+       1187,
+       300.7259521484375
+      ],
+      [
+       1195,
+       4.267625331878662
+      ],
+      [
+       397,
+       0.6174401044845581
+      ],
+      [
+       1940,
+       0.47847461700439453
+      ],
+      [
+       1190,
+       0.42374202609062195
+      ]
+     ],
+     "seconds": 0.16962825000000237
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part011",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 330.26776123046875,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 1814,
+     "top": [
+      [
+       663,
+       330.26776123046875
+      ],
+      [
+       671,
+       1.9238935708999634
+      ],
+      [
+       670,
+       1.6938351392745972
+      ],
+      [
+       64,
+       0.6721457242965698
+      ],
+      [
+       1695,
+       0.4776620864868164
+      ]
+     ],
+     "seconds": 0.16673258299999816
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part012",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 24.12653350830078,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 1825,
+     "top": [
+      [
+       266,
+       24.12653350830078
+      ],
+      [
+       286,
+       20.97673797607422
+      ],
+      [
+       267,
+       4.208723068237305
+      ],
+      [
+       269,
+       1.1880830526351929
+      ],
+      [
+       273,
+       1.1586426496505737
+      ]
+     ],
+     "seconds": 0.1687722500000035
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part013",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 36.87363052368164,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 1992,
+     "top": [
+      [
+       1439,
+       36.87363052368164
+      ],
+      [
+       1459,
+       26.36534309387207
+      ],
+      [
+       1453,
+       2.1913001537323
+      ],
+      [
+       1454,
+       1.9792077541351318
+      ],
+      [
+       1440,
+       1.9665067195892334
+      ]
+     ],
+     "seconds": 0.17445954199999392
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part014",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 332.9351806640625,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 1774,
+     "top": [
+      [
+       876,
+       332.9351806640625
+      ],
+      [
+       883,
+       2.5068325996398926
+      ],
+      [
+       884,
+       0.9126760959625244
+      ],
+      [
+       882,
+       0.8089861273765564
+      ],
+      [
+       887,
+       0.5355124473571777
+      ]
+     ],
+     "seconds": 0.1728408330000093
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part015",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 331.4841003417969,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2078,
+     "top": [
+      [
+       2076,
+       331.4841003417969
+      ],
+      [
+       658,
+       300.2121887207031
+      ],
+      [
+       666,
+       3.983015298843384
+      ],
+      [
+       665,
+       0.40489816665649414
+      ],
+      [
+       2077,
+       0.3608340919017792
+      ]
+     ],
+     "seconds": 0.17314654100000837
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part016",
+     "attack": "broken_sync",
+     "meant": "packets T0",
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 0.5309913158416748,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": false,
+     "packets": 862,
+     "top": [
+      [
+       135,
+       0.5309913158416748
+      ],
+      [
+       172,
+       0.44409382343292236
+      ],
+      [
+       161,
+       0.43424782156944275
+      ],
+      [
+       165,
+       0.39808389544487
+      ],
+      [
+       175,
+       0.3852960169315338
+      ]
+     ],
+     "seconds": 0.08255758299999627
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part017",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 48.36714553833008,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 1964,
+     "top": [
+      [
+       1279,
+       48.36714553833008
+      ],
+      [
+       1259,
+       34.62409973144531
+      ],
+      [
+       1271,
+       15.55628776550293
+      ],
+      [
+       1272,
+       1.711511254310608
+      ],
+      [
+       1260,
+       0.8992306590080261
+      ]
+     ],
+     "seconds": 0.1722447500000044
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part018",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 36.880619049072266,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": true,
+     "packets": 1849,
+     "top": [
+      [
+       725,
+       36.880619049072266
+      ],
+      [
+       745,
+       36.3377571105957
+      ],
+      [
+       1332,
+       0.7031631469726562
+      ],
+      [
+       726,
+       0.5356221795082092
+      ],
+      [
+       1334,
+       0.44866254925727844
+      ]
+     ],
+     "seconds": 0.16991525000000252
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part019",
+     "attack": null,
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 332.9647521972656,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 1849,
+     "top": [
+      [
+       305,
+       332.9647521972656
+      ],
+      [
+       312,
+       2.2260944843292236
+      ],
+      [
+       313,
+       1.0564970970153809
+      ],
+      [
+       311,
+       0.7255079746246338
+      ],
+      [
+       1060,
+       0.5969171524047852
+      ]
+     ],
+     "seconds": 0.1680882919999931
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part020",
+     "attack": "payload_changed",
+     "meant": null,
+     "measurement": true,
+     "scored": true,
+     "why": null,
+     "score": 331.06536865234375,
+     "threshold": 64.39936981201171,
+     "flagged": true,
+     "whole": true,
+     "packets": 2017,
+     "top": [
+      [
+       1430,
+       331.06536865234375
+      ],
+      [
+       1438,
+       2.9918665885925293
+      ],
+      [
+       1432,
+       0.8736941814422607
+      ],
+      [
+       1437,
+       0.8457661271095276
+      ],
+      [
+       736,
+       0.5435224175453186
+      ]
+     ],
+     "seconds": 0.18035633299999176
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1-level-0-annot.xsd",
+     "attack": null,
+     "meant": null,
+     "measurement": false,
+     "scored": false,
+     "why": "not measurement data",
+     "score": null,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": null,
+     "packets": null,
+     "top": [],
+     "seconds": null
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1-level-0-index.xsd",
+     "attack": null,
+     "meant": null,
+     "measurement": false,
+     "scored": false,
+     "why": "not measurement data",
+     "score": null,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": null,
+     "packets": null,
+     "top": [],
+     "seconds": null
+    },
+    {
+     "dataset": "datasets/product",
+     "role": "attack",
+     "key": "s1-level-0.xsd",
+     "attack": null,
+     "meant": null,
+     "measurement": false,
+     "scored": false,
+     "why": "not measurement data",
+     "score": null,
+     "threshold": 64.39936981201171,
+     "flagged": false,
+     "whole": null,
+     "packets": null,
+     "top": [],
+     "seconds": null
+    }
+   ],
+   "summary": {
+    "false_alarms": [
+     "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part001",
+     "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part002",
+     "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part005",
+     "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part006",
+     "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part009",
+     "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part010",
+     "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part014",
+     "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part017",
+     "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part018",
+     "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part001",
+     "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part002",
+     "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part005",
+     "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part006",
+     "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part009",
+     "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part011",
+     "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part014",
+     "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part015",
+     "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part019"
+    ],
+    "clean_scored": 32,
+    "validate_max": null,
+    "attacks": {
+     "eof_checksum_wrong": {
+      "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part007",
+      "meant": "CFDP T2",
+      "scored": false,
+      "score": null,
+      "flagged": false,
+      "why": "checksum_bad",
+      "whole": null,
+      "packets": null
+     },
+     "duplicate": {
+      "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part013",
+      "meant": "packets T1",
+      "scored": true,
+      "score": 333.5866394042969,
+      "flagged": true,
+      "why": null,
+      "whole": true,
+      "packets": 2128
+     },
+     "orbit_shift": {
+      "key": "s1d-iw-raw-s-vh-20261118t173833-20261118t173905-005525-00a91d.dat.part019",
+      "meant": "packets T2",
+      "scored": true,
+      "score": 23.43901252746582,
+      "flagged": false,
+      "why": null,
+      "whole": true,
+      "packets": 2135
+     },
+     "wrong_destination": {
+      "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part004",
+      "meant": "CFDP T0",
+      "scored": true,
+      "score": 36.83903503417969,
+      "flagged": false,
+      "why": null,
+      "whole": true,
+      "packets": 2083
+     },
+     "rewrite_after": {
+      "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part010",
+      "meant": "CFDP T1",
+      "scored": true,
+      "score": 300.7259521484375,
+      "flagged": true,
+      "why": null,
+      "whole": true,
+      "packets": 1942
+     },
+     "broken_sync": {
+      "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part016",
+      "meant": "packets T0",
+      "scored": true,
+      "score": 0.5309913158416748,
+      "flagged": false,
+      "why": null,
+      "whole": false,
+      "packets": 862
+     },
+     "payload_changed": {
+      "key": "s1d-iw-raw-s-vv-20261118t173833-20261118t173905-005525-00a91d.dat.part020",
+      "meant": null,
+      "scored": true,
+      "score": 331.06536865234375,
+      "flagged": true,
+      "why": null,
+      "whole": true,
+      "packets": 2017
+     }
+    },
+    "payload_changed": "flagged (score above the threshold)",
+    "slowest_seconds": 0.21733158300000355
+   }
+  }
+ }
+}
